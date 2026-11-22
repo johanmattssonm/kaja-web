@@ -1,4 +1,4 @@
-# kaja-web – A Framework for Web Applications Written in Rust
+## kaja-web – A Framework for Web Applications Written in Rust
 
 The key concept and idea behind the design is that HTML content is managed as
 strings and the code is compiled to WebAssembly. There is no Domain Specific
@@ -146,7 +146,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 });
 ```
 
-## Very Simple Kaja Web Component Example
+## Kaja Web Component Example
 
 ```rust,ignore
 use kaja_web::prelude::*;
