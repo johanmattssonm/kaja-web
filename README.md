@@ -146,6 +146,58 @@ window.addEventListener("DOMContentLoaded", async () => {
 });
 ```
 
+## Very Simple Kaja Web Component Example
+
+```rust,ignore
+use kaja_web::prelude::*;
+
+#[component("hello-card")]
+struct HelloCard {
+    #[attribute]
+    name: String,
+}
+
+impl Component for HelloCardComponent {
+    fn connected(&self) {
+        log!("Connected", self.get_id());
+        self.render();
+    }
+
+    fn disconnected(&self) {
+        log!("Disconnected", self.get_id());
+    }
+
+    fn attribute_changed(&self, name: &str, _old_value: &str, _new_value: &str) {
+        if name == "name" {
+            self.render();
+        }
+    }
+}
+
+impl HelloCardComponent {
+    fn render(&self) {
+        let name: String = self.get_attribute("name").unwrap_or("World".to_string());
+
+        let content = html! {{
+            <p>Hello, $name 👋</p>
+        }};
+
+        if let Some(element) = get_element_by_id(&self.get_id()) {
+            element.set_inner_html(content.as_str());
+        }
+    }
+}
+
+#[wasm_bindgen(start)]
+pub fn init() {
+    init_callbacks();
+}
+```
+
+```html
+<hello-card name="Kaja"></hello-card>
+```
+
 ## Home Page
 https://kajacode.com/kajaweb.html
 
