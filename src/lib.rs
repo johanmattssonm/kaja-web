@@ -392,6 +392,18 @@ pub trait ComponentHandle {
 
     /// Returns the DOM ID of the component instance.
     fn get_id(&self) -> String;
+
+    /// Returns content of an HTML tag.
+    fn get_content(&self) -> Option<String> {
+        let id = self.get_id();
+        let tag = get_element_by_id(&id)?;
+        Some(tag.inner_html())
+    }
+
+    /// Returns content of an HTML tag or an empty String if no tag was found.
+    fn try_get_content(&self) -> String {
+        self.get_content().unwrap_or_default()
+    }
 }
 
 /// Lifecycle hooks for a custom HTML element created with `#[component]`.
