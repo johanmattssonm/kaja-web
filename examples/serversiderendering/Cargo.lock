@@ -749,9 +749,9 @@ dependencies = [
 
 [[package]]
 name = "kaja-html-macro"
-version = "1.0.3"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46133dd45e19d67a03f37f98e356c3851845cec889434a6f928c1403f6abac02"
+checksum = "12a4bb2370b1641375b5fa1d4339c3de130ba4db78197781458742f78ef4acda"
 dependencies = [
  "proc-macro-error",
  "proc-macro2",
@@ -1125,7 +1125,7 @@ dependencies = [
 
 [[package]]
 name = "serversiderendering"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "actix-web",
  "kaja-html-macro",

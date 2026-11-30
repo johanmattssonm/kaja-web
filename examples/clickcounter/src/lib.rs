@@ -1,7 +1,7 @@
 use kaja_web::prelude::*;
 use std::sync::RwLock;
 
-struct AppData {
+pub struct AppData {
     current_count: i32,
 }
 
@@ -59,7 +59,7 @@ pub fn init() {
     std::panic::set_hook(Box::new(console_error_panic_hook::hook));
     console_error_panic_hook::set_once();
 
-    let mut app_data = APP_DATA.read().unwrap();
+    let app_data = APP_DATA.read().unwrap();
     update_counter_display(&app_data);
 
     init_callbacks();

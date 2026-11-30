@@ -446,19 +446,9 @@ dependencies = [
 
 [[package]]
 name = "kaja-callback-macro"
-version = "0.1.0"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f991f9438ddafefdef1b5fb95a4a60f3bc834b419c27409d8e10a7839c47af8d"
-dependencies = [
- "gloo",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "kaja-callback-macro"
-version = "1.0.0"
+checksum = "d0d15e9fa529a397627c197f6e81b98bb49d46354c999e03215bd6bae3368bfc"
 dependencies = [
  "gloo",
  "proc-macro2",
@@ -468,9 +458,9 @@ dependencies = [
 
 [[package]]
 name = "kaja-html-macro"
-version = "1.0.3"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46133dd45e19d67a03f37f98e356c3851845cec889434a6f928c1403f6abac02"
+checksum = "12a4bb2370b1641375b5fa1d4339c3de130ba4db78197781458742f78ef4acda"
 dependencies = [
  "proc-macro-error",
  "proc-macro2",
@@ -480,17 +470,20 @@ dependencies = [
 
 [[package]]
 name = "kaja-web"
-version = "1.0.2"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86f33a4e3594ca34bb1e92e103fa73ccac1b8d2f7bd280f8aa74710a78c489be"
 dependencies = [
  "gloo",
  "gloo-console",
  "inventory",
  "js-sys",
- "kaja-callback-macro 1.0.0",
+ "kaja-callback-macro",
  "kaja-html-macro",
  "kaja-web-component",
  "serde",
  "serde-wasm-bindgen 0.5.0",
+ "serde_json",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
@@ -498,13 +491,13 @@ dependencies = [
 
 [[package]]
 name = "kaja-web-click-counter-example"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "console_error_panic_hook",
  "gloo",
  "inventory",
  "js-sys",
- "kaja-callback-macro 0.1.0",
+ "kaja-callback-macro",
  "kaja-html-macro",
  "kaja-web",
  "serde",
@@ -517,7 +510,9 @@ dependencies = [
 
 [[package]]
 name = "kaja-web-component"
-version = "0.1.0"
+version = "1.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a7b88f3c9eaafe8a9995c8e5fa85350b32c8b11c42b15f34310232e74c5bdb6"
 dependencies = [
  "gloo",
  "inventory",
