@@ -9,7 +9,9 @@ license = "{{license}}"
 crate-type = ["cdylib"]
 
 [dependencies]
-kaja-web = "=1.1.0"
+kaja-web = "1"
+kaja-web-component = "1"
+kaja-html-macro = "1"
 wasm-bindgen = "0.2"
 gloo = "0.12"
 inventory = "0.3"
