@@ -179,7 +179,7 @@ impl HelloCardComponent {
         let name: String = self.get_attribute("name").unwrap_or("World".to_string());
 
         let content = html! {{
-            <p>Hello, $name 👋</p>
+            <p>Hello, $name</p>
         }};
 
         if let Some(element) = get_element_by_id(&self.get_id()) {
