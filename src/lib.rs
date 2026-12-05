@@ -16,6 +16,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub enum Error {
     NotFound(String),
     BrowserError(String),
+    Attribute(String),
     Other(String),
 }
 
@@ -28,7 +29,10 @@ impl Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::NotFound(message) | Self::BrowserError(message) | Self::Other(message) => {
+            Self::NotFound(message)
+            | Self::Attribute(message)
+            | Self::BrowserError(message)
+            | Self::Other(message) => {
                 write!(f, "{}", message)
             }
         }
