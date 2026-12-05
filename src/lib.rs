@@ -45,8 +45,6 @@ impl std::fmt::Display for Error {
 
 impl std::error::Error for Error {}
 
-pub type Result<T> = std::result::Result<T, Error>;
-
 pub struct CallbackRegistration {
     pub register: fn(),
 }
@@ -158,7 +156,7 @@ pub fn get_elements(selector: &str) -> Vec<HtmlElement> {
 
 /// Sets the inner HTML of the elements matching the given selector.
 /// Returns an error if no element is found.
-pub fn inner_html(selector: &str, html: &str) -> Result<()> {
+pub fn inner_html(selector: &str, html: &str) -> std::result::Result<(), Error> {
     let window = web_sys::window().ok_or(Error)?;
     let document = window.document().ok_or(Error)?;
 
@@ -181,7 +179,7 @@ pub fn inner_html(selector: &str, html: &str) -> Result<()> {
 
 /// Sets the inner text of the elements matching the given selector.
 /// Returns an error if no element are found.
-pub fn inner_text(selector: &str, text: &str) -> Result<()> {
+pub fn inner_text(selector: &str, text: &str) -> std::result::Result<(), Error> {
     let window = web_sys::window().ok_or(Error)?;
     let document = window.document().ok_or(Error)?;
 
@@ -268,7 +266,7 @@ pub fn get_cookie_value(name: &str) -> Option<String> {
 }
 
 /// Set a cookie value.
-pub fn set_cookie_value(name: &str, value: &str) -> Result<()> {
+pub fn set_cookie_value(name: &str, value: &str) -> std::result::Result<(), Error> {
     let window = web_sys::window().ok_or(Error)?;
     let document = window.document().ok_or(Error)?;
     const MAX_AGE: u64 = 60 * 60 * 24 * 365 * 10; // in seconds
@@ -283,7 +281,7 @@ pub fn set_cookie_value(name: &str, value: &str) -> Result<()> {
 }
 
 /// Set a session cookie, it will be deleted when the browser is closed.
-pub fn set_session_cookie_value(name: &str, value: &str) -> Result<()> {
+pub fn set_session_cookie_value(name: &str, value: &str) -> std::result::Result<(), Error> {
     let window = web_sys::window().ok_or(Error)?;
     let document = window.document().ok_or(Error)?;
 
@@ -356,12 +354,12 @@ pub trait ComponentHandle {
     type State;
 
     /// Validates and sets an observed attribute on the DOM element.
-    fn set_attribute<T>(&self, name: &str, value: T) -> Result<()>
+    fn set_attribute<T>(&self, name: &str, value: T) -> std::result::Result<(), Error>
     where
         T: ToString;
 
     /// Validates and sets an observed attribute from a string value.
-    fn set_attribute_string(&self, name: &str, value: &str) -> Result<()>;
+    fn set_attribute_string(&self, name: &str, value: &str) -> std::result::Result<(), Error>;
 
     /// Returns an attribute value as a string.
     fn get_attribute_string(&self, name: &str) -> Option<String>;
