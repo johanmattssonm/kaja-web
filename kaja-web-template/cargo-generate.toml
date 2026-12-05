@@ -5,7 +5,7 @@ exclude = ["src/lib.rs"]
 [placeholders.description]
 type = "string"
 prompt = "Project description"
-default = "A Kaja Web application"
+default = "A Web application"
 
 [placeholders.license]
 type = "string"
