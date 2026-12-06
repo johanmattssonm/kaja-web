@@ -1,6 +1,6 @@
 use kaja_web::prelude::*;
 
-#[kaja_web_component::component("some-thing")]
+#[component("some-thing")]
 struct SomeThing {
     #[attribute]
     year: Option<i32>,
@@ -36,24 +36,30 @@ impl SomeThingComponent {
         let data = self.borrow();
         let title = data.title.as_str();
         let message = format!("Hello {title}");
-
         log!(message.as_str());
         let _ = self.child_text(".message", message.as_str());
     }
 
     fn set_name(&self) {
-        // internal state, not visible on the DOM
+        // internal state, not visible on the DOM use set_attribute for
+        // things that should be on the DOM.
         let mut data = self.borrow_mut();
         data.title = "Programmer".to_string();
     }
 }
 
 #[callback("updateComponent")]
-fn update_component(element: HtmlElement) -> Result<(), ()> {
-    let component = get_parent_component::<SomeThingComponent>(&element).ok_or(())?;
+fn update_component(element: HtmlElement) {
+    let component = get_parent_component::<SomeThingComponent>(&element);
+
+    if component.is_err() {
+        log!("No component.");
+        return;
+    }
+
+    let component = component.unwrap();
     component.set_name();
     component.say_hello();
-    Ok(())
 }
 
 #[wasm_bindgen(start)]
