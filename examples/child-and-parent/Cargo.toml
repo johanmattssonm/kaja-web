@@ -1,0 +1,19 @@
+[package]
+name = "component-children"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+console_error_panic_hook = "0.1.7"
+gloo = "0.13.0"
+inventory = "0.3.25"
+js-sys = "0.3.107"
+kaja-callback-macro = "2"
+kaja-html-macro = "2"
+kaja-web = ">=2.1"
+kaja-web-component = ">=2.1"
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["Document", "Element", "HtmlElement", "Window"] }

@@ -2,3 +2,4 @@ attic/
 target/
 pkg/
 __pycache__
+dev.sh

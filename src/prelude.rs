@@ -1,8 +1,9 @@
 pub use crate::{
-    CallbackRegistration, Component, ComponentHandle, Error, InitComponentFn, InitFn,
+    CallbackRegistration, Component, ComponentHandle, ComponentTag, Error, InitComponentFn, InitFn,
     SharedComponent, UpdateComponentFn, add_css_class, get_attribute, get_callback,
-    get_cookie_value, get_element, get_element_by_id, get_elements, get_value, init_callbacks,
-    inner_html, inner_text, remove_css_class, try_get_value, try_inner_html, try_inner_text,
+    get_cookie_value, get_element, get_element_by_id, get_elements, get_parent_component,
+    get_value, init_callbacks, inner_html, inner_text, remove_css_class, try_get_value,
+    try_inner_html, try_inner_text,
 };
 
 pub use gloo::console::error;
