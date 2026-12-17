@@ -9,45 +9,13 @@ use web_sys::{
     HtmlDocument, HtmlElement, HtmlInputElement, HtmlSelectElement, HtmlTextAreaElement, NodeList,
 };
 
-/// The result type used by this library.
-pub type Result<T> = std::result::Result<T, Error>;
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Error {
-    NotFound(String),
-    BrowserError(String),
-    Attribute(String),
-    Other(String),
-}
-
-impl Error {
-    pub fn new(message: impl Into<String>) -> Self {
-        Self::Other(message.into())
-    }
-}
-
-impl std::fmt::Display for Error {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::NotFound(message)
-            | Self::Attribute(message)
-            | Self::BrowserError(message)
-            | Self::Other(message) => {
-                write!(f, "{}", message)
-            }
-        }
-    }
-}
-
-impl std::error::Error for Error {}
-
-fn browser_error_message(value: JsValue) -> String {
-    value.as_string().unwrap_or_else(|| format!("{value:?}"))
-}
-
 pub type SharedComponent<T> = std::rc::Rc<std::cell::RefCell<T>>;
 
+pub mod error;
 pub mod prelude;
+
+use error::browser_error_message;
+pub use error::{Error, Result};
 
 pub use serde;
 pub use serde_json;
@@ -433,6 +401,17 @@ pub trait ComponentHandle {
     /// Returns the DOM ID of the component instance.
     fn get_id(&self) -> String;
 
+    /// Returns the DOM element of the component instance.
+    fn get_tag(&self) -> Result<HtmlElement> {
+        let id = self.get_id();
+        let element = get_element_by_id(&id);
+
+        let Some(element) = element else {
+            return Err(Error::NotFound(id));
+        };
+        Ok(element)
+    }
+
     /// Returns content of the component's HTML element.
     /// Returns `Ok(None)` if the element is no longer in the document.
     fn get_content(&self) -> Option<String> {
@@ -551,10 +530,15 @@ pub fn add_css_class(element: &HtmlElement, css_class: &str) -> Result<()> {
 /// ```rust
 /// #[callback("updateComponent")]
 /// fn update_component(element: HtmlElement) {
-///     let component = get_parent_component::<SomeThingComponent>(&element);
+///     let component: SomeThingComponent = this_component(&element);
 /// }
 /// ```
-pub fn get_parent_component<T>(element: &HtmlElement) -> Option<T>
+///
+/// The return type needs to be specified. Use like this:
+/// ```rust
+/// let component: SomeComponent = this_component(this);
+/// ```
+pub fn this_component<T>(element: &HtmlElement) -> std::result::Result<T, ()>
 where
     T: ComponentTag,
 {
@@ -562,26 +546,31 @@ where
     let component_element = element.closest(tag);
 
     if component_element.is_err() {
-        return None;
+        return Err(());
     }
 
     let component_element = component_element.unwrap();
 
     if component_element.is_none() {
-        return None;
+        return Err(());
     }
 
     let component_element = component_element.unwrap();
     let component_element = component_element.dyn_into::<HtmlElement>();
+
+    if component_element.is_err() {
+        return Err(());
+    }
+
     let component_element = component_element.unwrap();
     let id = component_element.id();
 
     if id.is_empty() {
-        return None;
+        return Err(());
     }
 
     let compoent = T::get_component(id.as_str());
-    compoent
+    Ok(compoent.unwrap())
 }
 
 /// These methods are provided by the macro when you annotate the struct.
@@ -606,8 +595,8 @@ pub trait ComponentTag {
     where
         Self: Sized;
 
-    /// Get the name of the tag for this coponent. For example, some-data till
-    /// be returned if the component tag is `<some-data></some-date>`
+    /// Get the name of the tag for this coponent. For example, `some-data`
+    /// will be returned if the component tag is `<some-data></some-date>`
     fn get_tag_name() -> &'static str;
     fn get_id(&self) -> String;
 
