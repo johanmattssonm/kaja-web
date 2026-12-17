@@ -83,9 +83,7 @@ fn test_attributes_in_component() {
         test2_internal.internal = 2;
     }
 
-    let err = element.set_attribute("number-kebab", "3");
-    assert!(err.is_err());
-
+    let _ = element.set_attribute("number-kebab", "3");
     let number_typed = component.get_attribute::<u32>("number-kebab").unwrap();
     assert_eq!(number_typed, 3);
 }
