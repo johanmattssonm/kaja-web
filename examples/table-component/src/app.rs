@@ -20,7 +20,7 @@ impl AppComponent {
         let html = html! {{
             <h1 id="heading">List of Users</h1>
             <p>Activated User: $(selected.clone().unwrap_or_default())</p>
-            <users-collection id="users-table"></users-collection>
+            <user-table id="users-table"></user-table>
         }};
 
         if let Some(component_tag) = get_element_by_id(&id) {

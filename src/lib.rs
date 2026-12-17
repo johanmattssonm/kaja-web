@@ -455,7 +455,7 @@ pub trait ComponentHandle {
 ///     }
 /// }
 /// ```
-pub trait Component: Default + ComponentHandle {
+pub trait Component: Default + ComponentHandle + ComponentTag {
     /// Called when the element is added to the document.
     fn connected(&self) {}
 
@@ -464,7 +464,14 @@ pub trait Component: Default + ComponentHandle {
 
     /// Called when an observed component attribute changes.
     fn attribute_changed(&self, name: &str, _old_value: &str, _new_value: &str) {
-        log!("Attribute changed but no update handler for ", name);
+        let tag = Self::get_tag_name();
+
+        log!(
+            "Attribute",
+            name,
+            "changed. No attribute_changed handler in",
+            tag
+        );
     }
 }
 

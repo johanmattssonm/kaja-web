@@ -1,14 +1,13 @@
-use crate::userrow::UserRowComponent;
 use kaja_web::prelude::*;
 
 #[derive(Clone)]
-struct User {
+pub struct User {
     name: String,
     age: u64,
     active: bool,
 }
 
-#[component("users-collection")]
+#[component("user-table")]
 pub struct Table {
     users: Vec<User>,
     row_generation: u64,
@@ -79,7 +78,7 @@ impl TableComponent {
         Ok(())
     }
 
-    fn toggle_user_active(&self, index: usize) -> Result<()> {
+    pub(crate) fn toggle_user_active(&self, index: usize) -> Result<()> {
         {
             let mut state = self.borrow_mut();
             let row = state.users.get_mut(index).err()?;
@@ -88,12 +87,4 @@ impl TableComponent {
 
         self.render()
     }
-}
-
-#[callback("toggleActivate")]
-fn toggle_activate(button_element: HtmlElement) -> Result<()> {
-    let row: UserRowComponent = this_component(&button_element).ok().err()?;
-    let table: TableComponent = this_component(&button_element).ok().err()?;
-    let index: usize = row.get_attribute("index").err()?;
-    table.toggle_user_active(index)
 }
