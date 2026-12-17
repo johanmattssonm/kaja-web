@@ -43,7 +43,8 @@ impl UserRowComponent {
                 <div>$(data.name)</div>
                 <div>$(data.email)</div>
                 <div>$active_label</div>
-                <div><button onclick="toggleActivate(this)">$active_button_label</button></p>
+                <div><button onclick="toggleActivate(this)">$active_button_label</button></div>
+                <div><button onclick="deleteUser(this)">Delete</button></div>
             </div>
         }};
 
@@ -58,6 +59,16 @@ impl UserRowComponent {
 fn toggle_activate(button_element: HtmlElement) -> Result<()> {
     let row: UserRowComponent = this_component(&button_element)?;
     let table: TableComponent = this_component(&button_element)?;
+
     let index: usize = row.get_attribute("index").err()?;
     table.toggle_user_active(index)
+}
+
+#[callback("deleteUser")]
+fn delete_user(button_element: HtmlElement) -> Result<()> {
+    let row: UserRowComponent = this_component(&button_element)?;
+    let mut table: TableComponent = this_component(&button_element)?;
+
+    let index: usize = row.get_attribute("index").err()?;
+    table.delete_user(index)
 }

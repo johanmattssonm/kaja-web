@@ -70,6 +70,9 @@ impl TableComponent {
 
                 <div>
                 </div>
+
+                <div>
+                </div>
             </div>
         }};
 
@@ -93,11 +96,20 @@ impl TableComponent {
         Ok(())
     }
 
-    pub(crate) fn toggle_user_active(&self, index: usize) -> Result<()> {
+    pub fn toggle_user_active(&self, index: usize) -> Result<()> {
         {
             let mut state = self.borrow_mut();
             let row = state.users.get_mut(index).err()?;
             row.active = !row.active;
+        }
+
+        self.render()
+    }
+
+    pub fn delete_user(&mut self, index: usize) -> Result<()> {
+        {
+            let mut state = self.borrow_mut();
+            state.users.remove(index);
         }
 
         self.render()
