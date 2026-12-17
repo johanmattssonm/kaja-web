@@ -2,7 +2,7 @@ use kaja_web::prelude::*;
 use kaja_web_component::component;
 
 #[component("main-component")]
-pub struct Main {
+struct Main {
     #[attribute]
     test: bool,
 }
