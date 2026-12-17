@@ -1,4 +1,5 @@
 use kaja_web::prelude::*;
+use kaja_web_component::component;
 
 #[component("main-component")]
 struct Main {

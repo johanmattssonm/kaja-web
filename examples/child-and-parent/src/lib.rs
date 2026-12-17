@@ -1,7 +1,7 @@
 use kaja_web::prelude::*;
 
 #[component("some-thing")]
-struct SomeThing {
+pub struct SomeThing {
     #[attribute]
     year: Option<i32>,
     title: String,
@@ -50,7 +50,7 @@ impl SomeThingComponent {
 
 #[callback("updateComponent")]
 fn update_component(element: HtmlElement) {
-    let component = get_parent_component::<SomeThingComponent>(&element);
+    let component = this_component::<SomeThingComponent>(&element);
 
     if component.is_err() {
         log!("No component.");

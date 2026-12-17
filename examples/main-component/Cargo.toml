@@ -1,6 +1,6 @@
 
 [package]
-name = "kaja-web-component-counter-example"
+name = "kaja-web-main-component-example"
 version = "0.2.0"
 edition = "2024"
 
