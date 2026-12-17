@@ -50,8 +50,8 @@ impl UserComponent {
 
 #[callback("toggleActivate")]
 fn toggle_activate(button_element: HtmlElement) -> Result<()> {
-    let row: UserComponent = this_component(&button_element).ok().err()?;
-    let table: TableComponent = this_component(&button_element).ok().err()?;
+    let row: UserComponent = this_component(&button_element)?;
+    let table: TableComponent = this_component(&button_element)?;
     let index: usize = row.get_attribute("index").err()?;
     table.toggle_user_active(index)
 }

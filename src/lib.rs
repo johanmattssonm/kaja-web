@@ -576,8 +576,8 @@ where
         return Err(());
     }
 
-    let compoent = T::get_component(id.as_str());
-    Ok(compoent.unwrap())
+    let component = T::get_component(id.as_str());
+    Ok(component.unwrap())
 }
 
 /// These methods are provided by the macro when you annotate the struct.
