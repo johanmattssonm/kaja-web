@@ -3,7 +3,7 @@ use kaja_web::prelude::*;
 #[derive(Clone)]
 pub struct User {
     name: String,
-    age: u64,
+    email: String,
     active: bool,
 }
 
@@ -27,22 +27,22 @@ impl TableComponent {
         vec![
             User {
                 name: "Alice".into(),
-                age: 31,
+                email: "hello@example.com".into(),
                 active: true,
             },
             User {
                 name: "Bob".into(),
-                age: 42,
+                email: "info@example.com".into(),
                 active: false,
             },
             User {
                 name: "Cecilia".into(),
-                age: 27,
+                email: "admin@example.com".into(),
                 active: true,
             },
             User {
                 name: "Daniel".into(),
-                age: 55,
+                email: "user@example.com".into(),
                 active: false,
             },
         ]
@@ -61,7 +61,7 @@ impl TableComponent {
                 </div>
 
                 <div>
-                    Age
+                    Email
                 </div>
 
                 <div>
@@ -79,7 +79,7 @@ impl TableComponent {
                 <user-row
                     index="$index"
                     name="$(user.name)"
-                    age="$(user.age)"
+                    email="$(user.email)"
                     active="$(user.active)"
                 ></user-row>
             }};

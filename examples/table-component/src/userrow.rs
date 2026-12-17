@@ -10,7 +10,7 @@ pub struct UserRow {
     name: String,
 
     #[attribute]
-    age: u64,
+    email: String,
 
     #[attribute]
     active: bool,
@@ -41,7 +41,7 @@ impl UserRowComponent {
         let html = html! {{
             <div class="table-row">
                 <div>$(data.name)</div>
-                <div>$(data.age)</div>
+                <div>$(data.email)</div>
                 <div>$active_label</div>
                 <div><button onclick="toggleActivate(this)">$active_button_label</button></p>
             </div>
