@@ -16,9 +16,7 @@ pub struct Table {
 impl Component for TableComponent {
     fn connected(&self) {
         self.load_rows();
-        if let Err(e) = self.render() {
-            error!(e.to_string());
-        }
+        let _ = self.render();
     }
 }
 
@@ -42,7 +40,7 @@ impl TableComponent {
             },
             User {
                 name: "Daniel".into(),
-                email: "user@example.com".into(),
+                email: "daniel@example.com".into(),
                 active: false,
             },
         ]

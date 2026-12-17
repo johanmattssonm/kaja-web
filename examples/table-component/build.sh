@@ -1,8 +1,6 @@
 #!/bin/sh
 set -e
 
-export CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow
-
 wasm-pack build \
     --release \
     --target web \
