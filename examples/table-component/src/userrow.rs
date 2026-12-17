@@ -2,7 +2,7 @@ use crate::users::TableComponent;
 use kaja_web::prelude::*;
 
 #[component("user-row")]
-pub struct User {
+pub struct UserRow {
     #[attribute]
     index: Option<usize>,
 
@@ -16,13 +16,17 @@ pub struct User {
     active: bool,
 }
 
-impl Component for UserComponent {
+impl Component for UserRowComponent {
     fn connected(&self) {
+        let _ = self.render();
+    }
+
+    fn attribute_changed(&self, _name: &str, _old_value: &str, _new_value: &str) {
         let _ = self.render();
     }
 }
 
-impl UserComponent {
+impl UserRowComponent {
     fn render(&self) -> Result<()> {
         let data = self.borrow();
 
@@ -50,7 +54,7 @@ impl UserComponent {
 
 #[callback("toggleActivate")]
 fn toggle_activate(button_element: HtmlElement) -> Result<()> {
-    let row: UserComponent = this_component(&button_element)?;
+    let row: UserRowComponent = this_component(&button_element)?;
     let table: TableComponent = this_component(&button_element)?;
     let index: usize = row.get_attribute("index").err()?;
     table.toggle_user_active(index)
