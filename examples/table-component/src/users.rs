@@ -54,22 +54,37 @@ impl TableComponent {
     }
 
     fn render(&self) -> Result<()> {
-        let mut rows = String::new();
+        let mut rows = html! {{
+            <div class="table-row">
+                <div>
+                    Name
+                </div>
 
-        {
-            let data = self.borrow();
-            for (index, user) in data.users.iter().enumerate() {
-                let row = html! {{
-                    <user-row
-                        index="$index"
-                        name="$(user.name)"
-                        age="$(user.age)"
-                        active="$(user.active)"
-                    ></user-row>
-                }};
+                <div>
+                    Age
+                </div>
 
-                rows.push_str(row.as_str());
-            }
+                <div>
+                    Active
+                </div>
+
+                <div>
+                </div>
+            </div>
+        }};
+
+        let data = self.borrow();
+        for (index, user) in data.users.iter().enumerate() {
+            let row = html! {{
+                <user-row
+                    index="$index"
+                    name="$(user.name)"
+                    age="$(user.age)"
+                    active="$(user.active)"
+                ></user-row>
+            }};
+
+            rows.push_str(row.as_str());
         }
 
         let component_tag = self.get_tag()?;

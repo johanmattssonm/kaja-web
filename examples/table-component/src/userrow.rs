@@ -36,13 +36,15 @@ impl UserRowComponent {
             "Activate"
         };
 
-        let active_label = if data.active { "active" } else { "deactive" };
+        let active_label = if data.active { "✓" } else { "✗" };
 
         let html = html! {{
-            <h1>$(data.name)</h1>
-            <p>$(data.age)</p>
-            <p>$active_label</p>
-            <p><button onclick="toggleActivate(this)">$active_button_label</button></p>
+            <div class="table-row">
+                <div>$(data.name)</div>
+                <div>$(data.age)</div>
+                <div>$active_label</div>
+                <div><button onclick="toggleActivate(this)">$active_button_label</button></p>
+            </div>
         }};
 
         let component_tag = self.get_tag()?;
