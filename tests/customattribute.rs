@@ -30,7 +30,7 @@ fn test_attributes_in_component() {
         </test-code>
     }};
 
-    inner_html("#test-div", &content).unwrap();
+    try_inner_html("#test-div", &content).unwrap();
 
     let component = TestCodeComponent::get_component("test-block")
         .expect("Component not found in global store");

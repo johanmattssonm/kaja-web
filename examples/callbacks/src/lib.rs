@@ -34,7 +34,7 @@ fn update() {
         <textarea onkeydown="processInput(event)">Key down events?</textarea>
     }};
 
-    let result = inner_html("#main-view", counter.as_str());
+    let result = try_inner_html("#main-view", counter.as_str());
 
     if result.is_err() {
         log!("Failed to set inner HTML for '#main-view'.");

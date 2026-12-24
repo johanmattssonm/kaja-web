@@ -146,7 +146,7 @@ pub fn get_elements(selector: &str) -> Vec<HtmlElement> {
 }
 
 /// Sets the inner HTML of every element matching `selector`.
-pub fn inner_html(selector: &str, html: &str) -> Result<()> {
+pub fn try_inner_html(selector: &str, html: &str) -> Result<()> {
     let elements = query_elements(selector);
 
     if elements.len() == 0 {
@@ -161,7 +161,7 @@ pub fn inner_html(selector: &str, html: &str) -> Result<()> {
 }
 
 /// Sets the inner text of elements matching `selector`.
-pub fn inner_text(selector: &str, text: &str) -> Result<()> {
+pub fn try_inner_text(selector: &str, text: &str) -> Result<()> {
     let elements = query_elements(selector);
 
     if elements.is_empty() {
@@ -179,7 +179,7 @@ pub fn inner_text(selector: &str, text: &str) -> Result<()> {
 /// `selector`.
 ///
 /// Returns `None` if no matching element exists.
-pub fn get_value(selector: &str) -> Option<String> {
+pub fn try_get_value(selector: &str) -> Option<String> {
     let Some(element) = get_element(selector) else {
         return None;
     };
@@ -200,19 +200,19 @@ pub fn get_value(selector: &str) -> Option<String> {
 }
 
 /// Gets an input value, returning an empty string if no value is available.
-pub fn try_get_value(selector: &str) -> String {
-    let value = get_value(selector);
+pub fn get_value(selector: &str) -> String {
+    let value = try_get_value(selector);
     value.unwrap_or_default()
 }
 
 /// Sets the inner HTML of matching elements
-pub fn try_inner_html(selector: &str, html: &str) {
-    let _ = inner_html(selector, html);
+pub fn inner_html(selector: &str, html: &str) {
+    let _ = try_inner_html(selector, html);
 }
 
 /// Sets the inner text of matching elements
-pub fn try_inner_text(selector: &str, text: &str) {
-    let _ = inner_text(selector, text);
+pub fn inner_text(selector: &str, text: &str) {
+    let _ = try_inner_text(selector, text);
 }
 
 fn get_document() -> Result<web_sys::Document> {
@@ -414,7 +414,7 @@ pub trait ComponentHandle {
 
     /// Returns content of the component's HTML element.
     /// Returns `Ok(None)` if the element is no longer in the document.
-    fn get_content(&self) -> Option<String> {
+    fn try_get_content(&self) -> Option<String> {
         let id = self.get_id();
 
         let Some(tag) = get_element_by_id(&id) else {
@@ -427,8 +427,8 @@ pub trait ComponentHandle {
     /// Returns content of the component's HTML element, or an empty string
     /// if the element is missing or an error occurs.
     /// This convenience method intentionally ignores errors.
-    fn try_get_content(&self) -> String {
-        let content = self.get_content();
+    fn get_content(&self) -> String {
+        let content = self.try_get_content();
 
         if content.is_none() {
             return String::new();
@@ -536,16 +536,17 @@ pub fn add_css_class(element: &HtmlElement, css_class: &str) -> Result<()> {
 ///
 /// ```rust
 /// #[callback("updateComponent")]
-/// fn update_component(element: HtmlElement) {
-///     let component: SomeThingComponent = this_component(&element);
+/// fn update_component(element: HtmlElement) -> kaje_web::Result<()> {
+///     let component: Option<SomeThingComponent> = get_this_component(&element);
+///     // ...
 /// }
 /// ```
 ///
 /// The return type needs to be specified. Use like this:
 /// ```rust
-/// let component: SomeComponent = this_component(this);
+/// let component: Option<SomeComponent> = get_this_component(this);
 /// ```
-pub fn this_component<T>(element: &HtmlElement) -> std::result::Result<T, ()>
+pub fn get_this_component<T>(element: &HtmlElement) -> std::result::Result<T, ()>
 where
     T: ComponentTag,
 {
@@ -621,7 +622,7 @@ pub trait ComponentTag {
     fn child_text(&self, selector: &str, text: &str) -> Result<()> {
         let id = self.get_id();
         let component_selector = format!("#{id} {selector}");
-        inner_text(component_selector.as_str(), text)
+        try_inner_text(component_selector.as_str(), text)
     }
 
     /// Set html for child nodes of the component.
@@ -638,7 +639,7 @@ pub trait ComponentTag {
     fn child_html(&self, selector: &str, html_content: &str) -> Result<()> {
         let id = self.get_id();
         let component_selector = format!("#{id} {selector}");
-        inner_html(component_selector.as_str(), html_content)
+        try_inner_html(component_selector.as_str(), html_content)
     }
 
     /// Get html tags inside the component.

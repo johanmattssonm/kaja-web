@@ -57,8 +57,8 @@ impl UserRowComponent {
 
 #[callback("toggleActivate")]
 fn toggle_activate(button_element: HtmlElement) -> Result<()> {
-    let row: UserRowComponent = this_component(&button_element)?;
-    let table: TableComponent = this_component(&button_element)?;
+    let row: UserRowComponent = get_this_component(&button_element)?;
+    let table: TableComponent = get_this_component(&button_element)?;
 
     let index: usize = row.get_attribute("index").err()?;
     table.toggle_user_active(index)
@@ -66,8 +66,8 @@ fn toggle_activate(button_element: HtmlElement) -> Result<()> {
 
 #[callback("deleteUser")]
 fn delete_user(button_element: HtmlElement) -> Result<()> {
-    let row: UserRowComponent = this_component(&button_element)?;
-    let mut table: TableComponent = this_component(&button_element)?;
+    let row: UserRowComponent = get_this_component(&button_element)?;
+    let mut table: TableComponent = get_this_component(&button_element)?;
 
     let index: usize = row.get_attribute("index").err()?;
     table.delete_user(index)

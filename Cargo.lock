@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "kaja-web"
-version = "2.2.0"
+version = "3.0.0"
 dependencies = [
  "gloo",
  "gloo-console",
@@ -464,12 +464,8 @@ dependencies = [
 
 [[package]]
 name = "kaja-web-component"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e61424522069169488c8bfa43ee84ea74277421f19b39ceb4fe3619c16a03548"
+version = "2.1.0"
 dependencies = [
- "gloo",
- "inventory",
  "js-sys",
  "proc-macro2",
  "quote",

@@ -49,17 +49,11 @@ impl SomeThingComponent {
 }
 
 #[callback("updateComponent")]
-fn update_component(element: HtmlElement) {
-    let component = this_component::<SomeThingComponent>(&element);
-
-    if component.is_err() {
-        log!("No component.");
-        return;
-    }
-
-    let component = component.unwrap();
+fn update_component(element: HtmlElement) -> Result<()> {
+    let component: SomeThingComponent = get_this_component(&element)?;
     component.set_name();
     component.say_hello();
+    Ok(())
 }
 
 #[wasm_bindgen(start)]

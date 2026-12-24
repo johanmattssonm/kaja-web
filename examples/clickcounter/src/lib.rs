@@ -24,7 +24,7 @@ fn update_counter_display(app_data: &AppData) {
         </button>
     }};
 
-    let result = inner_html("#click-counter", counter.as_str());
+    let result = try_inner_html("#click-counter", counter.as_str());
 
     if result.is_err() {
         log!("Failed to set inner HTML for '#click-counter'.");
@@ -33,7 +33,7 @@ fn update_counter_display(app_data: &AppData) {
 
 fn update_count(app_data: &AppData) {
     let count = app_data.current_count;
-    let result = inner_text(".click-counter-display", count.to_string().as_str());
+    let result = try_inner_text(".click-counter-display", count.to_string().as_str());
 
     if result.is_err() {
         log!("Failed to set inner HTML for '#click-counter'.");

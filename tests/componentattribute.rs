@@ -18,7 +18,7 @@ fn test_attributes_in_component() {
         </test-get-set-id>
     }};
 
-    inner_html("#test-div", &content).unwrap();
+    try_inner_html("#test-div", &content).unwrap();
 
     let component = Test2Component::get_component(id).expect("Component not found in global store");
 

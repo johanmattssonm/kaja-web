@@ -15,7 +15,7 @@ fn test_small_component() {
         <test-component></test-component>
     }};
 
-    inner_html("#test-div", &content).unwrap();
+    try_inner_html("#test-div", &content).unwrap();
 
     let element = get_element("test-component").unwrap();
     let id = element.id();
@@ -39,7 +39,7 @@ fn test_nothing_component() {
         <nothing-component></nothing-component>
     }};
 
-    inner_html("#test-div", &content).unwrap();
+    try_inner_html("#test-div", &content).unwrap();
     assert!(true); // just to check if it compiles
 }
 
